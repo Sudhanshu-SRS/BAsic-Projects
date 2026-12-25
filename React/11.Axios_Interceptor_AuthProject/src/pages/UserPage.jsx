@@ -2,13 +2,14 @@ import axios from "axios"
 import { useEffect } from "react"
 import { useState } from "react"
 import UserCard from "../components/UserCard"
+import { axiosInstance } from "../config/axiosInstance"
 
 const UserPage = () => {
 const [usersData, setUsersData] = useState([])
 const [isLoading, setIsLoading] = useState(true)
 const getUser=async()=>{
   try {
-    let res=await axios.get("https://fakestoreapi.com/users")
+    let res=await axiosInstance.get("/users")
     setUsersData(res.data)
     setIsLoading(false)
   } catch (error) {

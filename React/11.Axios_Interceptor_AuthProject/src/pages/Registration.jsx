@@ -1,34 +1,14 @@
-import { useContext } from "react";
-import { useForm } from "react-hook-form";
-import { Myshop } from "../context/Myshop";
-import { useNavigate } from "react-router";
+import AuthHooks from "../hooks/AuthHooks";
 
 const Registration = () => {
-  let { registratedUser, setRegistratedUser, loginUser, setLoginUser } =
-    useContext(Myshop);
-  let {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({
-    mode: "onchange",
-  });
-  const formSubmit = (data) => {
-    let User = [...registratedUser, data];
-    localStorage.setItem("UserR", JSON.stringify(User));
-    setRegistratedUser(User);
-    setLoginUser(data);
-    reset();
-  };
+  let { register, handleSubmit, reset, RegistrationSubmit } = AuthHooks();
 
-  let navigate = useNavigate();
   return (
     <div className="flex justify-center items-center h-screen font-mono max-w-screen">
       <div className="flex flex-col   border rounded p-4 gap-4 w-95">
         <h1 className="text-center font-bold text-xl ">Registration</h1>
         <form
-          onSubmit={handleSubmit(formSubmit)}
+          onSubmit={handleSubmit(RegistrationSubmit)}
           className="flex flex-col p-2 gap-4"
         >
           <label>UserName :</label>

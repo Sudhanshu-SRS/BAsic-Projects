@@ -2,13 +2,14 @@ import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
 import ProductCard from "../components/ProductCard";
+import { axiosInstance } from "../config/axiosInstance";
 
 const ProductPage = () => {
   const [productData, setProductData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const getAllProduct = async () => {
     try {
-      let res = await axios.get("https://fakestoreapi.com/products");
+      let res = await axiosInstance.get('/products')
       setProductData(res.data);
       setIsLoading(false)
       console.log(res.data);

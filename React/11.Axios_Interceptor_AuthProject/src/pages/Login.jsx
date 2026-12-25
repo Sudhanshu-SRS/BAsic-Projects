@@ -1,37 +1,7 @@
-import { useContext } from "react";
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
-import { Myshop } from "../context/Myshop";
+import AuthHooks from "../hooks/AuthHooks";
 
 const Login = () => {
-  let navigate = useNavigate();
-
-  let {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({
-    mode: "onChange",
-  });
-
-  let { registratedUser, setRegistratedUser, loginUser, setLoginUser } =
-    useContext(Myshop);
-  const LoginHandel = (data) => {
-   let user=registratedUser.find((elm)=>{return elm.Email===data.UName && elm.Password===data.UPassword})
-   console.log(user);
-   if(user){
-    localStorage.setItem("UserL",JSON.stringify(user))
-    setLoginUser(user)
-    reset()
-    navigate("/main")
-   }
-   else{
-    alert("Username Or Password Not Match")
-   }
-
-  };
-
+  let { register, handleSubmit, errors, LoginHandel } = AuthHooks();
 
   return (
     <div className="flex justify-center items-center h-screen font-mono ">
